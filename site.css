@@ -78,6 +78,22 @@ a{color:#1A1A18;text-decoration:none}a:hover{color:#6B6A64}
 .lightbox.book .lb-arrows{display:flex}
 .lightbox.book img{max-height:calc(100% - 140px)}
 
+/* 春暉 row */
+.whrow{display:grid;grid-template-columns:auto auto;grid-template-areas:"stage vid" "below vid";justify-content:center;align-items:center;column-gap:64px;row-gap:22px;padding:72px 0 80px;border-top:1px solid #EDEDEA}
+.vwrap{grid-area:vid;position:relative}
+.whvid{width:min(calc(min(58vh,560px) * 1.406),62vw,800px);aspect-ratio:16/9;object-fit:cover;display:block;background:#F1F1EF}
+.sound{position:absolute;right:12px;bottom:12px;width:36px;height:36px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.82);color:#1A1A18;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.sound:hover{background:#fff}
+.sound .i-on,.sound.on .i-off{display:none}
+.sound.on .i-on{display:block}
+.wstage{grid-area:stage;position:relative;width:min(30vw,360px);aspect-ratio:1;cursor:zoom-in;touch-action:pan-y pinch-zoom;outline-offset:6px}
+.wstage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;visibility:hidden;transition:opacity 600ms ease,visibility 0s linear 600ms}
+.wstage img.on{opacity:1;visibility:visible;transition:opacity 600ms ease,visibility 0s}
+.whbelow{grid-area:below;display:flex;flex-direction:column;align-items:center;gap:22px}
+.whcap{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.cjk{margin:0;font-family:'Noto Serif TC','Songti TC',serif;font-weight:400;font-style:normal;font-size:32px;line-height:1.2;letter-spacing:.06em}
+.pinyin{font-size:18px;line-height:1.2}
+
 @media (max-width:760px){
   .page{padding:24px 20px 20px}
   .tagline{font-size:30px}
@@ -89,6 +105,10 @@ a{color:#1A1A18;text-decoration:none}a:hover{color:#6B6A64}
   .lightbox.book img{width:100%;height:auto;aspect-ratio:1.51;max-height:none}
   .fstage img{height:100%;max-width:none}
   .row img{height:180px}
+  .whrow{grid-template-columns:auto;grid-template-areas:"vid" "stage" "below"}
+  .vwrap{margin-bottom:18px}
+  .whvid{width:calc(100vw - 40px)}
+  .wstage{width:min(80vw,320px)}
 }
 @media (max-width:600px){
   .about{padding:8px 0}
@@ -100,4 +120,4 @@ a{color:#1A1A18;text-decoration:none}a:hover{color:#6B6A64}
   .about-text p{font-size:11px;line-height:1.6}
   .foot{font-size:10px;padding-top:12px}
 }
-@media (prefers-reduced-motion:reduce){.menu a{animation-duration:1ms}.stamp,.stage img,.fstage img{transition:none}}
+@media (prefers-reduced-motion:reduce){.menu a{animation-duration:1ms}.stamp,.stage img,.fstage img,.wstage img{transition:none}}

@@ -46,6 +46,21 @@
   var book = bookStage ? carousel(bookStage, document.querySelector('.prev'), document.querySelector('.next')) : null;
   var frameStage = document.querySelector('.fstage');
   var frame = frameStage ? carousel(frameStage, document.querySelector('.fprev'), document.querySelector('.fnext')) : null;
+  var whStage = document.querySelector('.wstage');
+  var wh = whStage ? carousel(whStage, document.querySelector('.wprev'), document.querySelector('.wnext')) : null;
+
+  // sound on/off for the process video (starts muted so it can play by itself)
+  var snd = document.querySelector('.sound'), vid = document.querySelector('.whvid');
+  if (snd && vid) {
+    snd.addEventListener('click', function () {
+      var on = vid.muted;
+      vid.muted = !on;
+      if (on) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+      snd.classList.toggle('on', on);
+      snd.setAttribute('aria-pressed', on ? 'true' : 'false');
+      snd.setAttribute('aria-label', on ? 'Mute video' : 'Turn on sound');
+    });
+  }
 
   // lightbox for Frame, the book and the collection
   var box = document.querySelector('.lightbox');
@@ -72,7 +87,7 @@
     active.show(active.i + d);
     var cur = active.current(); big.src = cur.getAttribute('src'); big.alt = cur.alt;
   };
-  [[book, bookStage, 'Provenance', true], [frame, frameStage, 'Frame', false]].forEach(function (a) {
+  [[book, bookStage, 'Provenance', true], [frame, frameStage, 'Frame', false], [wh, whStage, '春暉 Chūn Huī', false]].forEach(function (a) {
     if (!a[0]) return;
     a[1].addEventListener('click', function () { openFrom(a[0], a[1], a[2], a[3]); });
     a[1].addEventListener('keydown', function (e) {
