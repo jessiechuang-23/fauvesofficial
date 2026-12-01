@@ -1,4 +1,9 @@
 (function () {
+  // tidy the address bar: /apply.html becomes /apply
+  if (/\.html$/.test(location.pathname) && window.history && history.replaceState) {
+    history.replaceState(null, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash);
+  }
+
   // stamp menu
   var page = document.querySelector('.page'), stamp = document.querySelector('.stamp');
   if (page && stamp) {
