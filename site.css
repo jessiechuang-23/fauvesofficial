@@ -79,11 +79,12 @@ a{color:#1A1A18;text-decoration:none}a:hover{color:#6B6A64}
 .lightbox.book img{max-height:calc(100% - 140px)}
 
 /* 春暉 row */
-.whrow{display:grid;grid-template-columns:auto auto;grid-template-areas:"stage vid" "below vid";justify-content:center;align-items:center;column-gap:64px;row-gap:22px;padding:72px 0 80px;border-top:1px solid #EDEDEA}
+.whrow{display:grid;grid-template-columns:auto auto;grid-template-areas:"stage vid" "below vid";justify-content:center;align-items:center;justify-items:center;column-gap:64px;row-gap:22px;padding:72px 0 80px;border-top:1px solid #EDEDEA}
 .vwrap{grid-area:vid;position:relative}
 .whvid{width:min(calc(min(58vh,560px) * 1.406),62vw,800px);aspect-ratio:16/9;object-fit:cover;display:block;background:#F1F1EF}
 .sound{position:absolute;right:12px;bottom:12px;width:36px;height:36px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.82);color:#1A1A18;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.sound:hover{background:#fff}
+.sound:hover,.fs:hover{background:#fff}
+.fs{position:absolute;right:56px;bottom:12px;width:36px;height:36px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.82);color:#1A1A18;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .sound .i-on,.sound.on .i-off{display:none}
 .sound.on .i-on{display:block}
 .wstage{grid-area:stage;position:relative;width:min(30vw,360px);aspect-ratio:1;cursor:zoom-in;touch-action:pan-y pinch-zoom;outline-offset:6px}
