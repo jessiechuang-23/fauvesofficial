@@ -49,19 +49,30 @@
   var whStage = document.querySelector('.wstage');
   var wh = whStage ? carousel(whStage, document.querySelector('.wprev'), document.querySelector('.wnext')) : null;
 
-  // make sure the process video plays by itself; if the phone blocks it (e.g. Low Power Mode), show a play button
+  // make sure the process video plays by itself; only if it is really stuck (e.g. Low Power Mode) show a play button
   var pv = document.querySelector('.whvid'), pw = document.querySelector('.vwrap'), pb = document.querySelector('.playbtn');
   if (pv && pw) {
     pv.muted = true; pv.defaultMuted = true; pv.setAttribute('muted', ''); pv.playsInline = true;
+    var timer = null, retries = 0;
+    var hide = function () { clearTimeout(timer); pw.classList.remove('paused'); };
+    var showIfStuck = function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () { if (pv.paused && !document.hidden) pw.classList.add('paused'); }, 1500);
+    };
     var start = function () {
       var p = pv.play();
-      if (p && p.catch) p.catch(function () { pw.classList.add('paused'); });
+      if (p && p.then) p.then(function () { retries = 0; hide(); }, function (e) {
+        if (e && e.name === 'AbortError' && retries < 4) { retries++; setTimeout(function () { if (pv.paused) start(); }, 400); }
+        else showIfStuck();
+      });
     };
-    pv.addEventListener('playing', function () { pw.classList.remove('paused'); });
-    pv.addEventListener('pause', function () { if (!pv.ended) pw.classList.add('paused'); });
-    if (pb) pb.addEventListener('click', start);
-    pv.addEventListener('click', function () { if (pv.paused) start(); });
-    if (pv.readyState >= 2) start(); else pv.addEventListener('loadeddata', start, { once: true });
+    pv.addEventListener('playing', hide);
+    pv.addEventListener('timeupdate', function () { if (!pv.paused) hide(); });
+    pv.addEventListener('pause', showIfStuck);
+    if (pb) pb.addEventListener('click', function () { retries = 0; start(); });
+    pv.addEventListener('click', function () { if (pv.paused) { retries = 0; start(); } });
+    if (pv.readyState >= 2) start(); else pv.addEventListener('canplay', start, { once: true });
+    window.addEventListener('pageshow', function () { if (pv.paused) start(); });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && pv.paused) start(); }); }, { threshold: 0.25 }).observe(pv);
     }
