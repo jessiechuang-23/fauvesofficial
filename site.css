@@ -83,7 +83,10 @@ a{color:#1A1A18;text-decoration:none}a:hover{color:#6B6A64}
 .vwrap{grid-area:vid;position:relative}
 .whvid{width:min(calc(min(58vh,560px) * 1.406),62vw,800px);aspect-ratio:16/9;object-fit:cover;display:block;background:#F1F1EF}
 .sound{position:absolute;right:12px;bottom:12px;width:36px;height:36px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.82);color:#1A1A18;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.sound:hover,.fs:hover{background:#fff}
+.sound:hover,.fs:hover,.playbtn:hover{background:#fff}
+.playbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;border:0;padding:0 0 0 3px;background:rgba(255,255,255,.82);color:#1A1A18;display:none;align-items:center;justify-content:center;cursor:pointer}
+.vwrap.paused .playbtn{display:flex}
+.vwrap.paused .whvid{cursor:pointer}
 .fs{position:absolute;right:56px;bottom:12px;width:36px;height:36px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.82);color:#1A1A18;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .sound .i-on,.sound.on .i-off{display:none}
 .sound.on .i-on{display:block}

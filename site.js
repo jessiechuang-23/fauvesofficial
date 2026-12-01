@@ -49,6 +49,25 @@
   var whStage = document.querySelector('.wstage');
   var wh = whStage ? carousel(whStage, document.querySelector('.wprev'), document.querySelector('.wnext')) : null;
 
+  // make sure the process video plays by itself; if the phone blocks it (e.g. Low Power Mode), show a play button
+  var pv = document.querySelector('.whvid'), pw = document.querySelector('.vwrap'), pb = document.querySelector('.playbtn');
+  if (pv && pw) {
+    pv.muted = true; pv.defaultMuted = true; pv.setAttribute('muted', ''); pv.playsInline = true;
+    var start = function () {
+      var p = pv.play();
+      if (p && p.catch) p.catch(function () { pw.classList.add('paused'); });
+    };
+    pv.addEventListener('playing', function () { pw.classList.remove('paused'); });
+    pv.addEventListener('pause', function () { if (!pv.ended) pw.classList.add('paused'); });
+    if (pb) pb.addEventListener('click', start);
+    pv.addEventListener('click', function () { if (pv.paused) start(); });
+    if (pv.readyState >= 2) start(); else pv.addEventListener('loadeddata', start, { once: true });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && pv.paused) start(); }); }, { threshold: 0.25 }).observe(pv);
+    }
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && pv.paused) start(); });
+  }
+
   // full screen for the process video (iPhone uses its own video player)
   var fsb = document.querySelector('.fs'), fv = document.querySelector('.whvid');
   if (fsb && fv) {
