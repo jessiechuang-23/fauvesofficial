@@ -68,16 +68,6 @@
     document.addEventListener('visibilitychange', function () { if (!document.hidden && pv.paused) start(); });
   }
 
-  // full screen for the process video (iPhone uses its own video player)
-  var fsb = document.querySelector('.fs'), fv = document.querySelector('.whvid');
-  if (fsb && fv) {
-    fsb.addEventListener('click', function () {
-      if (fv.requestFullscreen) { var p = fv.requestFullscreen(); if (p && p.catch) p.catch(function () {}); }
-      else if (fv.webkitEnterFullscreen) fv.webkitEnterFullscreen();
-      else if (fv.webkitRequestFullscreen) fv.webkitRequestFullscreen();
-    });
-  }
-
   // sound on/off for the process video (starts muted so it can play by itself)
   var snd = document.querySelector('.sound'), vid = document.querySelector('.whvid');
   if (snd && vid) {
